@@ -67,7 +67,7 @@ def check_window(args) -> int:
             reassembly_window,
         )
     except ImportError:
-        _error("pqc-sizes is not installed. `pip install pqc-sizes`.")
+        _error("pqc-sizes is not installed. `pip install 'pqc-sizes @ git+https://github.com/nickharris808/pqc-sizes@main'`.")
         return 2
 
     if args.kem and args.sig:
@@ -122,7 +122,7 @@ def check_benchmark(args) -> int:
     try:
         from pqc_mfb import load_cases, score_submission
     except ImportError:
-        _error("pqc-mfb is not installed. `pip install pqc-mfb`.")
+        _error("pqc-mfb is not installed. `pip install 'pqc-mfb @ git+https://github.com/nickharris808/pqc-mfb@main'`.")
         return 2
 
     sub_path = Path(args.submission)
